@@ -14,7 +14,7 @@ import java.security.MessageDigest;
 public class UpdatesTest {
     static boolean failed;
     static String answer = "";
-    static int code = 200;
+    static int code = 200, hiccups;
     static byte[] file = new byte[200_000];
 
     static void check(String name, boolean ok) {
@@ -44,7 +44,12 @@ public class UpdatesTest {
             ex.getResponseBody().write(b);
             ex.close();
         });
-        srv.createContext("/files/", ex -> { ex.sendResponseHeaders(200, file.length); ex.getResponseBody().write(file); ex.close(); });
+        srv.createContext("/files/", ex -> {
+            if (hiccups > 0) { hiccups--; ex.sendResponseHeaders(200, file.length); ex.getResponseBody().write(file, 0, 5000); ex.close(); return; }
+            ex.sendResponseHeaders(200, file.length);
+            ex.getResponseBody().write(file);
+            ex.close();
+        });
         srv.start();
         String base = "http://127.0.0.1:" + srv.getAddress().getPort(), apk = base + "/files/v2.10.0/TVRemote.apk";
         Updates u = new Updates(url -> (HttpURLConnection) url.openConnection(), base + "/latest", base + "/files/");
@@ -62,6 +67,11 @@ public class UpdatesTest {
         int[] last = {-1};
         u.download(r, to, p -> last[0] = p);
         check("downloads it whole", last[0] == 100 && java.util.Arrays.equals(Files.readAllBytes(to.toPath()), file) && !part.exists());
+
+        Files.delete(to.toPath());
+        hiccups = 2;
+        u.download(r, to, p -> { });
+        check("a connection that breaks twice doesn't stop it", hiccups == 0 && java.util.Arrays.equals(Files.readAllBytes(to.toPath()), file));
 
         answer = release("v2.10.0", "TVRemote.apk", apk, file.length, "00" + sha.substring(2), "");
         Updates.Release bad = u.check("2.9.0");

@@ -1,5 +1,9 @@
 # Changes
 
+## 2.3.1
+
+- Updates download reliably on networks where one of GitHub's servers can't be reached.
+
 ## 2.3.0
 
 First public release.

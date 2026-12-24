@@ -26,6 +26,8 @@ public final class Updates {
     private static final String LATEST = "https://api.github.com/repos/" + REPO + "/releases/latest";
     private static final String FILES = PAGE + "/releases/download/";
     private static final long MAX_BYTES = 50L << 20;
+    private static final int TRIES = 4;
+    private static final long PAUSE_MS = 700;
 
     /** Opens connections; the app routes them over a network that has internet. */
     public interface Web { HttpURLConnection open(URL url) throws IOException; }
@@ -48,8 +50,31 @@ public final class Updates {
     /** For tests: another place to look. */
     public Updates(Web web, String latest, String files) { this.web = web; this.latest = latest; this.files = files; }
 
+    private interface Attempt<T> { T run() throws IOException; }
+
+    /** GitHub serves files from several addresses, and on some networks one of them can't be reached: try more than once. */
+    private static <T> T persist(Attempt<T> a) throws IOException {
+        for (int i = 1; ; i++) {
+            try {
+                return a.run();
+            } catch (Unusable e) {
+                throw e;                                        // asking again won't change that
+            } catch (IOException e) {
+                if (i >= TRIES) throw e;
+                try { Thread.sleep(PAUSE_MS * i); } catch (InterruptedException x) { Thread.currentThread().interrupt(); throw e; }
+            }
+        }
+    }
+
+    /** The answer arrived, but it's not something to install. */
+    private static final class Unusable extends IOException {
+        Unusable(String why) { super(why); }
+    }
+
     /** The latest release if it's newer than `current`, else null. */
-    public Release check(String current) throws IOException {
+    public Release check(String current) throws IOException { return persist(() -> checkOnce(current)); }
+
+    private Release checkOnce(String current) throws IOException {
         HttpURLConnection c = open(latest);
         try {
             c.setRequestProperty("Accept", "application/vnd.github+json");
@@ -82,9 +107,9 @@ public final class Updates {
             JSONObject a = assets.optJSONObject(i);
             String name = J.str(a, "name"), url = J.str(a, "browser_download_url"), digest = J.str(a, "digest");
             if (name == null || url == null || !name.toLowerCase(Locale.ROOT).endsWith(".apk")) continue;
-            if (!url.startsWith(files)) throw new IOException("the file isn't in this project's releases");
+            if (!url.startsWith(files)) throw new Unusable("the file isn't in this project's releases");
             long size = a.optLong("size", -1);
-            if (size <= 0 || size > MAX_BYTES) throw new IOException("implausible file size");
+            if (size <= 0 || size > MAX_BYTES) throw new Unusable("implausible file size");
             String sha = digest != null && digest.startsWith("sha256:") ? digest.substring(7).toLowerCase(Locale.ROOT) : null;
             String notes = J.str(o, "body");
             return new Release(tag.replaceFirst("^[vV]", ""), notes == null ? "" : notes, url, sha, size);
@@ -113,6 +138,10 @@ public final class Updates {
 
     /** Downloads the release's file. `to` only exists afterwards if the file is complete and is the published one. */
     public void download(Release r, File to, Progress progress) throws IOException {
+        persist(() -> { downloadOnce(r, to, progress); return null; });
+    }
+
+    private void downloadOnce(Release r, File to, Progress progress) throws IOException {
         File part = new File(to.getPath() + ".part");
         HttpURLConnection c = open(r.url);
         try {
@@ -126,7 +155,7 @@ public final class Updates {
                 int n;
                 while ((n = in.read(b)) > 0) {
                     got += n;
-                    if (got > r.size) throw new IOException("the file is longer than announced");
+                    if (got > r.size) throw new Unusable("the file is longer than announced");
                     out.write(b, 0, n);
                     sha.update(b, 0, n);
                     int percent = (int) (got * 100 / r.size);
@@ -137,7 +166,7 @@ public final class Updates {
             if (got != r.size) throw new IOException("the download was cut short");
             StringBuilder hex = new StringBuilder();
             for (byte x : sha.digest()) hex.append(String.format("%02x", x));
-            if (r.sha256 != null && !r.sha256.contentEquals(hex)) throw new IOException("the file doesn't match its checksum");
+            if (r.sha256 != null && !r.sha256.contentEquals(hex)) throw new Unusable("the file doesn't match its checksum");
             if (to.exists() && !to.delete() || !part.renameTo(to)) throw new IOException("can't store the file");
         } finally {
             c.disconnect();
@@ -147,7 +176,7 @@ public final class Updates {
 
     private HttpURLConnection open(String url) throws IOException {
         HttpURLConnection c = web.open(new URL(url));
-        c.setConnectTimeout(10_000);
+        c.setConnectTimeout(5_000);              // per address: a dead one shouldn't hold things up for long
         c.setReadTimeout(20_000);
         c.setUseCaches(false);
         c.setRequestProperty("User-Agent", "samsung-tv-remote");   // GitHub wants a name; it's the same for everyone
