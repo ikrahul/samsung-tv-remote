@@ -1,0 +1,15 @@
+# private: your TV's address and pairing key, the app's signing key
+config.json
+android/signing/
+android/tools.env
+*.keystore
+*.jks
+*.pass
+
+# made by the build and the tests
+android/build/
+tests/.build/
+__pycache__/
+*.apk
+*.log
+*.pid

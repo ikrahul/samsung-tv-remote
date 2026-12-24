@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark light">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<title>TV Remote</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-tab="remote">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3.5v8"/><path d="M6.6 6.9a8 8 0 1 0 10.8 0"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M6 14.5l6-6 6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5.5 12h13"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5v5h3.8L13 18.5v-13L7.8 9.5H4z"/><path d="M17 9.5l4 5M21 9.5l-4 5"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M9 14L4.5 9.5 9 5"/><path d="M4.5 9.5H14a5.5 5.5 0 0 1 0 11h-3"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7"/><path d="M6 9.8V20h4.5v-5.5h3V20H18V9.8"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4.5 7h15M4.5 12h15M4.5 17h15"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.01"/></symbol>
+  <symbol id="i-source" viewBox="0 0 24 24"><path d="M3.5 12H15"/><path d="M11 7.5l4.5 4.5-4.5 4.5"/><path d="M20.5 4.5v15"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5l10.5 6.5L8 18.5z" fill="currentColor"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.5 5.5v13M15.5 5.5v13" stroke-width="3"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="currentColor"/></symbol>
+  <symbol id="i-rw" viewBox="0 0 24 24"><path d="M11 7l-7 5 7 5zM20 7l-7 5 7 5z" fill="currentColor"/></symbol>
+  <symbol id="i-ff" viewBox="0 0 24 24"><path d="M13 7l7 5-7 5zM4 7l7 5-7 5z" fill="currentColor"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="i-enter" viewBox="0 0 24 24"><path d="M19.5 5v7a3 3 0 0 1-3 3H5"/><path d="M9 11l-4 4 4 4"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4l9 15.5H3z"/><path d="M12 10v4.5M12 17.2v.01"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4.5h-4.5"/></symbol>
+  <symbol id="i-tune" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></symbol>
+  <symbol id="i-remote" viewBox="0 0 24 24"><rect x="7.5" y="2.5" width="9" height="19" rx="4.5"/><circle cx="12" cy="8" r="1.6"/><path d="M12 13v.01M12 17v.01"/></symbol>
+  <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="3"/><path d="M6.5 10h.01M10 10h.01M14 10h.01M17.5 10h.01M7.5 14h9"/></symbol>
+  <symbol id="i-apps" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><path d="M6 6h.01M12 6h.01M18 6h.01M6 12h.01M12 12h.01M18 12h.01M6 18h.01M12 18h.01M18 18h.01" stroke-width="3"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></symbol>
+</svg>
+
+<div class="app" id="app"><div class="col">
+  <header class="top">
+    <button class="cbtn" id="backBtn" type="button" aria-label="Back to the remote"><svg class="i " aria-hidden="true"><use href="#i-left"/></svg></button>
+    <button class="brand" id="brand" type="button" aria-label="TV, looks and settings">
+      <span id="nowicon" hidden></span>
+      <div><b id="tvname">TV Remote</b><span class="subline"><i class="dot wait" id="dot"></i><span id="tvsub">Connecting…</span></span></div>
+    </button>
+    <button class="cbtn" id="inputBtn" data-key="KEY_SOURCE" type="button" aria-label="Input"><svg class="i " aria-hidden="true"><use href="#i-source"/></svg></button>
+    <button class="cbtn pw" id="power" data-power type="button" aria-label="Power"><svg class="i " aria-hidden="true"><use href="#i-power"/></svg></button>
+  </header>
+
+  <div class="banner" id="banner" hidden>
+    <p id="bannertext"></p>
+    <button class="btn warn" id="pairbtn" type="button">Pair</button>
+  </div>
+
+  <div class="banner calm" id="updateBar" hidden>
+    <p id="updateBarText"></p>
+    <button class="btn" id="updateBarBtn" type="button">Update</button>
+  </div>
+
+  <main>
+    <!-- drawn by drawRemote(), one layout per look -->
+    <section class="pane on" id="pane-remote" data-pane="remote" aria-label="Remote"></section>
+
+    <section class="pane" id="pane-type" data-pane="type" aria-label="Type">
+      <div class="block">
+        <div class="status-card" id="kbcard">
+          <div class="badge"><svg class="i" id="kbbadge"><use href="#i-keyboard"/></svg></div>
+          <div class="txt"><b id="kbTitle">TV keyboard</b><span id="kbstate"></span></div>
+          <button class="btn" id="kbstart" type="button" hidden>Start</button>
+        </div>
+        <div id="kbpick" hidden></div>
+      </div>
+      <form class="block kb" id="kb" autocomplete="off">
+        <input id="txt" type="text" enterkeyhint="go" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Type text for the TV" aria-label="Text to type on the TV">
+        <button type="button" id="txtclear" aria-label="Clear text"><svg class="i " aria-hidden="true"><use href="#i-x"/></svg></button>
+        <button class="go" type="button" id="txtgo" aria-label="Submit"><svg class="i " aria-hidden="true"><use href="#i-enter"/></svg></button>
+      </form>
+      <p class="hint" id="kbhint"></p>
+      <div class="block pad navpad"><div class="ring" role="group" aria-label="Arrows"><button type="button" class="wedge u" data-key="KEY_UP" data-repeat aria-label="Up"><svg class="i " aria-hidden="true"><use href="#i-up"/></svg></button><button type="button" class="wedge r" data-key="KEY_RIGHT" data-repeat aria-label="Right"><svg class="i " aria-hidden="true"><use href="#i-right"/></svg></button><button type="button" class="wedge d" data-key="KEY_DOWN" data-repeat aria-label="Down"><svg class="i " aria-hidden="true"><use href="#i-down"/></svg></button><button type="button" class="wedge l" data-key="KEY_LEFT" data-repeat aria-label="Left"><svg class="i " aria-hidden="true"><use href="#i-left"/></svg></button><button type="button" class="sel" data-key="KEY_ENTER" aria-label="OK">OK</button></div><button type="button" class="cn bl" data-key="KEY_RETURN" aria-label="Back"><svg class="i " aria-hidden="true"><use href="#i-back"/></svg>Back</button><button type="button" class="cn br" data-key="KEY_HOME" aria-label="Home"><svg class="i " aria-hidden="true"><use href="#i-home"/></svg>Home</button></div>
+    </section>
+
+    <section class="pane" id="pane-apps" data-pane="apps" aria-label="Apps">
+      <div class="tiles" id="apps"></div>
+      <button class="refresh" id="appsRefresh" type="button">Look for new apps</button>
+    </section>
+
+    <section class="pane" id="pane-more" data-pane="more" aria-label="More keys">
+      <div class="block nums"><button type="button" class="" data-key="KEY_1" aria-label="1">1</button><button type="button" class="" data-key="KEY_2" aria-label="2">2</button><button type="button" class="" data-key="KEY_3" aria-label="3">3</button><button type="button" class="" data-key="KEY_4" aria-label="4">4</button><button type="button" class="" data-key="KEY_5" aria-label="5">5</button><button type="button" class="" data-key="KEY_6" aria-label="6">6</button><button type="button" class="" data-key="KEY_7" aria-label="7">7</button><button type="button" class="" data-key="KEY_8" aria-label="8">8</button><button type="button" class="" data-key="KEY_9" aria-label="9">9</button><button type="button" class="w" data-key="KEY_CH_LIST" aria-label="Channel list">List</button><button type="button" class="" data-key="KEY_0" aria-label="0">0</button><button type="button" class="w" data-key="KEY_PRECH" aria-label="Previous channel">Previous</button></div>
+      <div class="block bar"><button type="button" class="" data-key="KEY_REWIND" aria-label="Rewind"><svg class="i " aria-hidden="true"><use href="#i-rw"/></svg></button><button type="button" class="" data-key="KEY_PLAY" aria-label="Play"><svg class="i " aria-hidden="true"><use href="#i-play"/></svg></button><button type="button" class="" data-key="KEY_PAUSE" aria-label="Pause"><svg class="i " aria-hidden="true"><use href="#i-pause"/></svg></button><button type="button" class="" data-key="KEY_FF" aria-label="Fast forward"><svg class="i " aria-hidden="true"><use href="#i-ff"/></svg></button><button type="button" class="" data-key="KEY_STOP" aria-label="Stop"><svg class="i " aria-hidden="true"><use href="#i-stop"/></svg></button></div>
+      <div class="block"><div class="bar"><button type="button" class="" data-key="KEY_GUIDE" aria-label="Guide">Guide</button><button type="button" class="" data-key="KEY_TOOLS" aria-label="Tools">Tools</button><button type="button" class="" data-key="KEY_INFO" aria-label="Info">Info</button><button type="button" class="" data-key="KEY_EXIT" aria-label="Exit">Exit</button></div><div class="bar"><button type="button" class="" data-key="KEY_CAPTION" aria-label="Subtitles">Subtitles</button><button type="button" class="" data-key="KEY_MENU" aria-label="Menu">Menu</button><button type="button" class="" data-key="KEY_SOURCE" aria-label="Input">Input</button><button type="button" class="" data-key="KEY_MUTE" aria-label="Mute">Mute</button></div><div class="bar"><button type="button" class="" data-key="KEY_RED" aria-label="Red"><b style="background:#e5484d"></b></button><button type="button" class="" data-key="KEY_GREEN" aria-label="Green"><b style="background:#30a46c"></b></button><button type="button" class="" data-key="KEY_YELLOW" aria-label="Yellow"><b style="background:#e2b203"></b></button><button type="button" class="" data-key="KEY_CYAN" aria-label="Blue"><b style="background:#3b82f6"></b></button></div></div>
+      <div class="block">
+        <button class="li" type="button" data-sheet><span>Look<small id="lookName">One UI</small></span><svg class="i sm" aria-hidden="true"><use href="#i-chev"/></svg></button>
+        <button class="li" type="button" data-sheet="tv"><span>TV and settings</span><svg class="i sm" aria-hidden="true"><use href="#i-chev"/></svg></button>
+      </div>
+    </section>
+  </main>
+  </div>
+
+  <nav class="tabs" role="tablist" aria-label="Sections"><button class="tab" role="tab" data-tab="remote" aria-selected="false" type="button"><svg class="i " aria-hidden="true"><use href="#i-remote"/></svg><span>Remote</span></button><button class="tab" role="tab" data-tab="type" aria-selected="false" type="button"><svg class="i " aria-hidden="true"><use href="#i-keyboard"/></svg><span>Type</span></button><button class="tab" role="tab" data-tab="apps" aria-selected="false" type="button"><svg class="i " aria-hidden="true"><use href="#i-apps"/></svg><span>Apps</span></button><button class="tab" role="tab" data-tab="more" aria-selected="false" type="button"><svg class="i " aria-hidden="true"><use href="#i-more"/></svg><span>More</span></button></nav>
+
+  <!-- ===== looks and settings ===== -->
+  <div class="scrim" id="scrim"></div>
+  <aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Looks and settings" aria-hidden="true">
+    <div class="grab"></div>
+    <div class="row-between"><h3>Look</h3><button class="round-btn" id="sheetClose" type="button" aria-label="Close"><svg class="i sm" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <div class="looks" role="radiogroup" aria-label="Look" style="margin-top:10px">
+      <button class="look" type="button" role="radio" data-look="a" aria-checked="true"><svg viewBox="0 0 90 150"><rect width="90" height="150" fill="#000"/><rect x="9" y="17" width="40" height="6" rx="3" fill="#fafafa"/><circle cx="76" cy="20" r="6" fill="#29292c"/><rect x="6" y="36" width="78" height="15" rx="7" fill="#1c1c1f"/><g><rect x="11" y="39" width="9" height="9" rx="3" fill="#e50914"/><rect x="26" y="39" width="9" height="9" rx="3" fill="#fff"/><rect x="41" y="39" width="9" height="9" rx="3" fill="#0f79ff"/><rect x="56" y="39" width="9" height="9" rx="3" fill="#ee6c4d"/><rect x="70" y="39" width="9" height="9" rx="3" fill="#77777d"/></g><rect x="6" y="55" width="78" height="58" rx="11" fill="#1c1c1f"/><circle cx="45" cy="84" r="23" fill="#36363a"/><circle cx="45" cy="84" r="9" fill="#1c1c1f"/><rect x="6" y="117" width="37" height="12" rx="6" fill="#1c1c1f"/><rect x="47" y="117" width="37" height="12" rx="6" fill="#1c1c1f"/><rect x="6" y="133" width="78" height="12" rx="6" fill="#29292c"/><rect x="8" y="135" width="18" height="8" rx="4" fill="#55555b"/></svg>One UI</button>
+      <button class="look" type="button" role="radio" data-look="b" aria-checked="false"><svg viewBox="0 0 90 150"><rect width="90" height="150" fill="#dfe0e4"/><circle cx="17" cy="16" r="7" fill="#fff"/><circle cx="17" cy="16" r="2.6" fill="none" stroke="#c4262e" stroke-width="1.6"/><circle cx="73" cy="16" r="7" fill="#fff"/><circle cx="45" cy="52" r="26" fill="#c2c4ca"/><circle cx="45" cy="52" r="24" fill="#fff"/><circle cx="45" cy="52" r="9" fill="#dfe0e4"/><circle cx="17" cy="89" r="6" fill="#fff"/><rect x="36" y="83" width="18" height="12" rx="6" fill="#fff"/><circle cx="73" cy="89" r="6" fill="#fff"/><rect x="11" y="100" width="28" height="24" rx="7" fill="#fff"/><rect x="51" y="100" width="28" height="24" rx="7" fill="#fff"/><g fill="#fff"><rect x="10" y="129" width="33" height="7" rx="3.5"/><rect x="47" y="129" width="33" height="7" rx="3.5"/><rect x="10" y="139" width="33" height="7" rx="3.5"/><rect x="47" y="139" width="33" height="7" rx="3.5"/></g></svg>Smart Remote</button>
+      <button class="look" type="button" role="radio" data-look="c" aria-checked="false"><svg viewBox="0 0 90 150"><defs><linearGradient id="tg"><stop stop-color="#8fbcff" stop-opacity="0"/><stop offset="1" stop-color="#8fbcff"/></linearGradient></defs><rect width="90" height="150" fill="#000"/><rect x="7" y="9" width="12" height="12" rx="4" fill="#d6d9e0"/><rect x="23" y="12" width="28" height="5" rx="2.5" fill="#d6d9e0"/><rect x="6" y="26" width="78" height="12" rx="6" fill="#1a1e26"/><rect x="6" y="42" width="60" height="85" rx="10" fill="#1a1e26"/><rect x="18" y="80" width="30" height="8" rx="4" fill="url(#tg)"/><circle cx="46" cy="84" r="5" fill="#cfe2ff"/><rect x="70" y="42" width="14" height="85" rx="7" fill="#1a1e26"/><path d="M70 96h14v24a7 7 0 0 1-14 0z" fill="#3a4354"/><g fill="#1a1e26"><rect x="6" y="131" width="17" height="13" rx="5"/><rect x="26.500" y="131" width="17" height="13" rx="5"/><rect x="46.500" y="131" width="17" height="13" rx="5"/><rect x="67" y="131" width="17" height="13" rx="5"/></g></svg>Swipe</button>
+    </div>
+    <div class="seg" id="tone" role="radiogroup" aria-label="Colour"></div>
+
+    <div id="volkeysRow" hidden>
+      <div class="row-between" style="margin-top:26px">
+        <div><b style="font-weight:700;font-size:16px">Phone volume buttons</b><p class="fine" style="margin-top:2px">Change the TV's volume while this app is open.</p></div>
+        <button class="switch" id="volkeys" role="switch" aria-checked="true" aria-label="Phone volume buttons change the TV's volume" type="button"></button>
+      </div>
+    </div>
+
+    <h4 id="tvpart">Your TV</h4>
+    <dl class="kv" id="tvfacts"></dl>
+    <div class="field"><input id="ipInput" inputmode="decimal" autocomplete="off" placeholder="192.168.1.2" aria-label="TV address"><button class="btn" id="ipSave" type="button">Save</button></div>
+    <div style="display:flex;gap:8px;margin-top:10px">
+      <button class="btn ghost" id="findTv" type="button" style="flex:1"><svg class="i sm" aria-hidden="true"><use href="#i-search"/></svg>Find my TV</button>
+      <button class="btn ghost" id="repair" type="button" style="flex:1"><svg class="i sm" aria-hidden="true"><use href="#i-refresh"/></svg>Re-pair</button>
+    </div>
+    <div id="tvlist" hidden style="display:grid;gap:8px;margin-top:10px"></div>
+    <p class="fine">Pair again only if the TV has forgotten this phone. It then asks once.</p>
+
+    <div id="updates" hidden>
+      <h4>Updates</h4>
+      <p class="fine" id="updateText" style="margin-top:0"></p>
+      <p class="fine" id="updateNotes" style="white-space:pre-line"></p>
+      <button class="btn ghost" id="updateBtn" type="button" style="width:100%;margin-top:10px">Check for updates</button>
+      <div class="row-between" style="margin-top:14px">
+        <div><b style="font-weight:600">Update automatically</b><p class="fine" style="margin-top:2px">Looks on GitHub for a new version. That's the only time the app uses the internet.</p></div>
+        <button class="switch" id="autoUpdate" role="switch" aria-checked="true" aria-label="Update automatically" type="button"></button>
+      </div>
+    </div>
+
+    <h4>If something doesn't work</h4>
+    <button class="btn ghost" id="shareLog" type="button" style="width:100%">Share connection log</button>
+    <p class="fine">Shows what the connection did, never what you type or press.</p>
+    <p class="fine kbdhint">On a computer: arrows, Enter, Esc for back, + and − for volume, M mute, H home, T type.</p>
+    <div style="margin-top:24px;text-align:center">
+      <p class="fine" id="about"></p>
+      <p class="fine" style="margin-top:2px">Open source. No ads, no analytics, no account.</p>
+      <button class="link" id="project" type="button" hidden>View the project on GitHub</button>
+    </div>
+  </aside>
+  <div id="toast" role="status" aria-live="polite"></div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
